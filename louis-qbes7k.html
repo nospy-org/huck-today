@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Louis's Words 路易的話</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg-0:#faf8f5;--bg-1:#fff;--bg-2:#f3f0eb;--bg-3:#e8e4de;--border-0:#e8e4de;--border-1:#d4cfc7;--border-2:#bbb5aa;--text-0:#2c2a26;--text-1:#6b6560;--text-2:#9a948b;--accent:#8b7355;--danger:#c45c5c;--success:#5a9e6f;--warning:#c48a3f}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg-0);color:var(--text-0);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top,20px) 16px 80px;max-width:600px;margin:0 auto}
+header{padding:24px 0 8px;text-align:center}
+.logo{font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;color:var(--text-0)}
+.logo-sub{font-size:1.1rem;color:var(--text-2);margin-top:2px;font-weight:400}
+.baby-emoji{font-size:2rem;margin-bottom:4px;display:block}
+.stats{display:flex;gap:12px;padding:12px 0 4px;flex-wrap:wrap;align-items:baseline;justify-content:center}
+.stat{font-size:12px;color:var(--text-2)}.stat b{color:var(--text-1);font-weight:600;font-size:14px}
+.stat.age b{color:var(--accent);font-size:18px;font-weight:700}.stat.age{color:var(--text-1)}
+.header-actions{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px}
+.tl-btn{background:none;border:1px solid var(--border-1);border-radius:8px;color:var(--text-1);font-size:12px;cursor:pointer;padding:6px 10px}
+.tl-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filters{display:flex;gap:6px;padding:8px 0;flex-wrap:wrap;justify-content:center}
+.chip{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--border-1);color:var(--text-1);background:transparent;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.chip:active{background:var(--bg-2)}.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:8px 0}
+.card{background:var(--bg-1);border:1px solid var(--border-0);border-radius:12px;padding:12px;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:box-shadow .15s}
+.card .nat{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}
+.card .rom{font-size:12px;color:var(--text-1);margin-bottom:2px}
+.card .mng{font-size:11px;color:var(--text-2);line-height:1.3}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:4px}
+.tag{font-size:9px;padding:2px 6px;border-radius:999px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.t-tw{background:#d4ebe0;color:#2d6b48}.t-zh{background:#ebd4d4;color:#8b3a3a}
+.t-en{background:#d4dfeb;color:#3a5a8b}.t-un{background:#ebe8d4;color:#8b8b3a}
+.t-snd{background:#ebe0d4;color:#8b6a3a}.t-sgn{background:#e0d4eb;color:#6a3a8b}
+.t-ges{background:#d4ebeb;color:#3a8b8b}.t-bab{background:var(--bg-2);color:var(--text-2)}
+.card .dt{font-size:9px;color:var(--text-2)}
+.card .fw{position:absolute;top:6px;right:6px;font-size:9px;color:var(--warning);font-weight:600}
+.card .nd{position:absolute;top:8px;right:8px;width:5px;height:5px;border-radius:50%;background:var(--warning)}
+.tl-hdr{font-size:11px;color:var(--text-2);font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:4px 0;border-bottom:1px solid var(--border-0);margin:16px 0 8px}
+footer{text-align:center;padding:32px 0 16px;font-size:11px;color:var(--text-2);line-height:1.6}
+footer .add-line{margin-top:6px;font-style:italic;color:var(--border-2)}
+.empty{text-align:center;color:var(--text-2);padding:40px 0;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <span class="baby-emoji">👶</span>
+  <div class="logo">Louis's Words</div>
+  <div class="logo-sub">路易的話</div>
+  <div class="stats" id="stats"></div>
+  <div class="header-actions">
+    <button class="tl-btn" id="tlb" onclick="togTL()">📅 Timeline</button>
+  </div>
+  <div class="filters" id="filt"></div>
+</header>
+<div id="ct"></div>
+<footer>
+  <div>Last updated: Dec 1, 2026, 06:10 AM (Taipei)</div>
+  <div class="add-line">New words? Tell Kevin or Huck.</div>
+</footer>
+<script>
+var BORN=new Date('2025-05-08');
+var items=[{"id":"2d458318-1373-43f8-837a-3ff7118a6bc7","category":"spoken","label":"beh","native":"麥","romanization":"beh","meaning":"corn (from 番麥 hwan-beh)","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"8f55fcf5-d086-41bf-acef-041047a40c38","category":"spoken","label":"poh","native":"抱","romanization":"poh","meaning":"hug","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"022bec35-8ce7-415a-be23-63be48180f41","category":"spoken","label":"sio","native":"燒","romanization":"sio","meaning":"hot","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"8cc201c9-be82-482e-9e45-8a560a1d6c32","category":"spoken","label":"khòng","native":"空","romanization":"khòng","meaning":"zero","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"010e6bb5-ee71-4ecc-93ab-7ca6c00a6113","category":"spoken","label":"teh","native":"茶","romanization":"tê","meaning":"water / drink","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"2121c212-8fbc-4979-aa9a-c6cd2fe2b520","category":"spoken","label":"nene","native":"ㄋㄟㄋㄟ","romanization":"nene","meaning":"milk","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"21dc3273-4eeb-4f7e-b9f7-0d77ca212c35","category":"spoken","label":"I-Ma","native":"","romanization":"I-Má","meaning":"nanny","language":"Taiwanese","date":null,"date_note":null,"note":"nanny; add characters?","counts":true},{"id":"3a2d7d59-0616-4730-8104-2c68a0f04a1a","category":"spoken","label":"Ma","native":"媽","romanization":"Ma","meaning":"all women","language":"Taiwanese","date":null,"date_note":null,"note":null,"counts":true},{"id":"b19ddf7a-6f28-4e98-a9a0-149ea2c04a86","category":"spoken","label":"gou","native":"狗","romanization":"gǒu","meaning":"dog","language":"Mandarin","date":null,"date_note":null,"note":"first word","counts":true},{"id":"215de4d3-539b-4166-b3c8-d2dadeeeff16","category":"spoken","label":"baobao","native":"抱抱","romanization":"bàobào","meaning":"hug","language":"Mandarin","date":null,"date_note":null,"note":null,"counts":true},{"id":"c43c591c-06e4-42a7-8aa3-ceddcaa24a66","category":"spoken","label":"no","native":"no","romanization":null,"meaning":"no","language":"English","date":"2026-06-27","date_note":"approx. ~Jun 27, 2026","note":"First said in London with Catherine (before Kevin arrived); then not again for a while.","counts":true},{"id":"0f5f6841-2561-4932-9d21-fe1d1f0c7f06","category":"spoken","label":"oh yeah","native":"oh yeah","romanization":null,"meaning":"oh yeah","language":"English","date":"2026-10-11","date_note":"Singapore, said all morning","note":null,"counts":true},{"id":"4f7816ff-cf16-4dfe-a95b-0fc7bf9a31f1","category":"spoken","label":"mama","native":"mama","romanization":null,"meaning":"mama","language":"Universal","date":null,"date_note":null,"note":null,"counts":true},{"id":"b6b89609-f9be-4c2d-968a-b2829a4f39fa","category":"spoken","label":"baba","native":"baba","romanization":null,"meaning":"baba / dada","language":"Universal","date":null,"date_note":null,"note":null,"counts":true},{"id":"f7ce01b4-e49b-4f63-815e-6b3259a3001d","category":"animal_sound","label":"ssss","native":"ssss","romanization":null,"meaning":"snake","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"be8c54d6-a7d3-4cac-b639-d1403f690771","category":"animal_sound","label":"snort","native":"snort","romanization":null,"meaning":"pig","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"021aa2c4-9c40-43c1-9c21-869759a520cb","category":"animal_sound","label":"growl","native":"growl","romanization":null,"meaning":"lion / dinosaur / big animals","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"5f7160e8-ae2f-450a-8598-cb8bb984ed71","category":"animal_sound","label":"meow","native":"meow","romanization":null,"meaning":"cat","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"b25a9e22-3f3f-4b56-95d9-4fd0d5272cff","category":"animal_sound","label":"bark","native":"bark","romanization":null,"meaning":"dog","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"3ecb6119-bb87-4899-add5-4603f02983e8","category":"sign","label":"bye-bye","native":"👋","romanization":null,"meaning":"bye-bye wave (1 or 2 hands)","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"a9ccd8a2-2f79-4121-9977-2863dbede926","category":"sign","label":"kiss-bye","native":"😘","romanization":null,"meaning":"blows kiss / taps nose + smile","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"59595d6d-0d18-42ed-94c4-2b530f25d5c4","category":"sign","label":"all done","native":"🙌","romanization":null,"meaning":"waves both hands after eating","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"6c3dcd96-3d6f-4432-83ea-3c6185a06bdb","category":"sign","label":"yes","native":"✓","romanization":null,"meaning":"was forehead touch, now single nod","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"4ee3c3fe-98ae-4097-90e3-927e01e449f3","category":"sign","label":"duck","native":"🦆","romanization":null,"meaning":"nod (duck motion)","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"072ef186-fa05-4460-bb9a-d0b0ce461356","category":"sign","label":"blow / hot","native":"歕","romanization":"pûn","meaning":"blow on hot food","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"2ab3acaf-9a27-4df0-ba49-bcbbec6db9a7","category":"sign","label":"rabbit","native":"🐰","romanization":null,"meaning":"touches ears","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"9955ffc6-cb62-46a6-8413-fb50b656f5dc","category":"gesture","label":"pointing","native":"👉","romanization":null,"meaning":"pointing at things","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"a2cce22f-c7a4-4044-83a2-6476699cc635","category":"gesture","label":"fist bump","native":"👊","romanization":null,"meaning":"fist bump","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"6fd6873e-d894-4168-8399-7d1272d4ddf8","category":"gesture","label":"high five","native":"🖐","romanization":null,"meaning":"high five","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"32581ec4-6004-4855-87cb-1c7cb44d5458","category":"gesture","label":"hugs","native":"🤗","romanization":null,"meaning":"hugs on \"hug\"","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"1a6fe970-1f01-41e7-ae1e-7c926baa6c8f","category":"gesture","label":"head shake","native":"🙅","romanization":null,"meaning":"head shake no","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"29c18db4-6770-4bef-ba5a-50203ce565a1","category":"gesture","label":"pick me up","native":"🙋","romanization":null,"meaning":"reaches to be picked up","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"cb8fd4af-efa8-4086-89d0-86c717814b58","category":"gesture","label":"reach","native":"🫴","romanization":null,"meaning":"reaches for out-of-reach things","language":null,"date":null,"date_note":null,"note":null,"counts":true},{"id":"b8680180-fcc3-4c65-adc9-93cf5adf7370","category":"gesture","label":"gives / feeds","native":"🤲","romanization":null,"meaning":"hands things to you / feeds you","language":null,"date":null,"date_note":null,"note":"recent","counts":true},{"id":"79846c66-f7f6-4b76-90b1-dba3cc158c1c","category":"babble","label":"hugu","native":"hugu","romanization":null,"meaning":"(very young babble)","language":null,"date":null,"date_note":null,"note":"very young","counts":false},{"id":"w-sik","category":"spoken","label":"Shik","native":"色","romanization":"sik","meaning":"Color — but he uses it as the name for his new markers","language":"Taiwanese","date":"2026-11-29","date_note":"first confirmed Nov 29; possibly said earlier","note":"Thinks the markers are called \"sik\" :P","counts":true},{"id":"w-kua","category":"spoken","label":"Gua","native":"蓋","romanization":"kuà","meaning":"Cap / lid / top (marker caps, bottle tops)","language":"Taiwanese","date":"2026-11-29","date_note":"first confirmed Nov 29; possibly said earlier","note":"Can screw marker caps and vitamin-bottle tops on and off","counts":true}];
+var fCat=null,fLang=null,tlMode=false;
+
+function age(){var n=new Date(),m=(n.getFullYear()-BORN.getFullYear())*12+n.getMonth()-BORN.getMonth(),d=n.getDate()-BORN.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}return m+'m '+d+'d'}
+
+function renderAll(){renderStats();renderFilters();renderGrid()}
+
+function renderStats(){
+  var c=items.filter(function(i){return i.counts!==false});
+  var sp=c.filter(function(i){return i.category==='spoken'});
+  var sn=c.filter(function(i){return i.category==='animal_sound'});
+  var sg=c.filter(function(i){return i.category==='sign'});
+  var ge=c.filter(function(i){return i.category==='gesture'});
+  document.getElementById('stats').innerHTML=
+    '<div class="stat age"><b>'+age()+'</b> old</div>'+
+    '<div class="stat"><b>'+sp.length+'</b> words</div>'+
+    '<div class="stat"><b>'+sn.length+'</b> sounds</div>'+
+    '<div class="stat"><b>'+sg.length+'</b> signs</div>'+
+    '<div class="stat"><b>'+ge.length+'</b> gestures</div>';
+}
+
+function renderFilters(){
+  var cats=[{k:null,l:'All'},{k:'spoken',l:'Words'},{k:'animal_sound',l:'Sounds'},{k:'sign',l:'Signs'},{k:'gesture',l:'Gestures'},{k:'babble',l:'Babble'}];
+  var lngs=['Taiwanese','Mandarin','English','Universal'];
+  var h='';
+  for(var ci=0;ci<cats.length;ci++){var c=cats[ci];var n=c.k?items.filter(function(i){return i.category===c.k}).length:items.length;h+='<button class="chip'+(fCat===c.k?' on':'')+'" data-fc="'+(c.k||'')+'">'+c.l+' <b>'+n+'</b></button>'}
+  h+='<span style="width:4px"></span>';
+  for(var li=0;li<lngs.length;li++){var l=lngs[li];var n2=items.filter(function(i){return i.language===l}).length;if(!n2)continue;h+='<button class="chip'+(fLang===l?' on':'')+'" data-fl="'+l+'">'+l+' <b>'+n2+'</b></button>'}
+  var el=document.getElementById('filt');el.innerHTML=h;
+  el.querySelectorAll('[data-fc]').forEach(function(b){b.onclick=function(){var v=b.dataset.fc||null;fCat=fCat===v?null:v;renderFilters();renderGrid()}});
+  el.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){var v=b.dataset.fl;fLang=fLang===v?null:v;renderFilters();renderGrid()}});
+}
+
+function togTL(){tlMode=!tlMode;document.getElementById('tlb').classList.toggle('active',tlMode);renderGrid()}
+function getF(){var f=items;if(fCat)f=f.filter(function(i){return i.category===fCat});if(fLang)f=f.filter(function(i){return i.language===fLang});return f}
+
+function tc(i){if(i.category==='animal_sound')return 't-snd';if(i.category==='sign')return 't-sgn';if(i.category==='gesture')return 't-ges';if(i.category==='babble')return 't-bab';if(i.language==='Taiwanese')return 't-tw';if(i.language==='Mandarin')return 't-zh';if(i.language==='English')return 't-en';return 't-un'}
+function tl(i){if(i.category==='animal_sound')return 'sound';if(i.category==='sign')return 'sign';if(i.category==='gesture')return 'gesture';if(i.category==='babble')return 'babble';return i.language||''}
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function cH(i){
+  var fw=(i.note==='first word')?'<div class="fw">⭐ 1st word</div>':'';
+  var nd=(i.note&&i.note!=='first word')?'<div class="nd"></div>':'';
+  var rm=i.romanization?'<div class="rom">'+esc(i.romanization)+'</div>':'';
+  var dt=i.date?'<span class="dt">'+esc(i.date)+'</span>':(i.date_note?'<span class="dt">'+esc(i.date_note)+'</span>':'<span class="dt">Date TBD</span>');
+  var nt=i.note&&i.note!=='first word'?' title="'+esc(i.note)+'"':'';
+  return '<div class="card"'+nt+'>'+fw+nd+
+    '<div><div class="nat">'+esc(i.native||i.label)+'</div>'+rm+
+    '<div class="mng">'+esc(i.meaning||'')+'</div></div>'+
+    '<div class="meta"><span class="tag '+tc(i)+'">'+tl(i)+'</span>'+dt+'</div></div>';
+}
+
+function renderGrid(){
+  var f=getF();
+  if(!f.length){document.getElementById('ct').innerHTML='<div class="empty">No items</div>';return}
+  if(tlMode){
+    var dated=f.filter(function(i){return i.date}).sort(function(a,b){return a.date.localeCompare(b.date)});
+    var undated=f.filter(function(i){return !i.date});
+    var h='';
+    if(dated.length){var cd='';for(var di=0;di<dated.length;di++){var item=dated[di];if(item.date!==cd){cd=item.date;h+='<div class="tl-hdr">'+esc(cd)+(item.date_note?' · '+esc(item.date_note):'')+'</div>'}h+=cH(item)}}
+    if(undated.length){h+='<div class="tl-hdr">No date yet</div><div class="grid">';for(var ui=0;ui<undated.length;ui++)h+=cH(undated[ui]);h+='</div>'}
+    document.getElementById('ct').innerHTML=h;
+  }else{
+    var h2='<div class="grid">';for(var gi=0;gi<f.length;gi++)h2+=cH(f[gi]);h2+='</div>';
+    document.getElementById('ct').innerHTML=h2;
+  }
+}
+
+renderAll();
+</script>
+</body>
+</html>
